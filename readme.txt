@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ Woo COD OTP Pattern is a reference plugin for stores where most customers pay ca
 
 * Provider-agnostic: plug in any SMS or WhatsApp gateway with the `wcop_otp_provider` filter.
 * Codes stored only as an HMAC, short expiry, limited wrong guesses, single use, resend cooldown, limits per phone and per IP.
-* Includes a log provider for testing and a null provider as the safe default. No paid API keys.
+* Includes a log provider for testing (codes masked in the log) and a null provider as the safe default. No paid API keys.
 
 = Order confirmation =
 
@@ -69,6 +69,10 @@ No. Customers only see the OTP step or a message that cash on delivery is not av
 Yes. Orders are only read and written through WooCommerce's order API.
 
 == Changelog ==
+
+= 1.0.1 =
+* Security: the log provider masks OTP codes (last 2 digits only) instead of writing them in plain text. Full codes can be shown on local sites with WCOP_OTP_LOG_FULL_CODE, in WooCommerce logs only.
+* Added SECURITY.md.
 
 = 1.0.0 =
 * First release.

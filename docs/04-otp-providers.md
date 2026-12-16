@@ -16,7 +16,7 @@ A provider only **delivers**. It never creates, stores or checks codes, so chang
 | Provider | Use | Behaviour |
 | --- | --- | --- |
 | `NullProvider` | Default | Refuses every message. Orders that need an OTP are held for confirmation instead. Safe on any store. |
-| `LogProvider` | Local and staging sites | Writes the full message, code included, to **WooCommerce > Status > Logs** (source `wcop-otp`), or to `error_log()` outside WooCommerce. **Never use on a live store.** |
+| `LogProvider` | Local and staging sites | Writes the message to **WooCommerce > Status > Logs** (source `wcop-otp`), or to `error_log()` outside WooCommerce. Codes are masked to their last 2 digits (`****56`). To see full codes on a local site, add `define( 'WCOP_OTP_LOG_FULL_CODE', true );` to `wp-config.php`; this only works with WooCommerce logs, never with `error_log()`. **Never use on a live store.** |
 
 ## Writing your own provider
 

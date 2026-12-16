@@ -3,7 +3,7 @@
  * Plugin Name:          Woo COD OTP Pattern
  * Plugin URI:           https://github.com/asimcreative/woo-cod-otp-pattern-guide
  * Description:          Reference plugin for reducing fake cash-on-delivery orders in WooCommerce: phone OTP verification (provider-agnostic), WhatsApp or call confirmation, phone blacklist, COD fee and limits, and a risk scoring rules engine.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( defined( 'WCOP_VERSION' ) ) {
 	return;
 }
 
-define( 'WCOP_VERSION', '1.0.0' );
+define( 'WCOP_VERSION', '1.0.1' );
 define( 'WCOP_FILE', __FILE__ );
 define( 'WCOP_DIR', __DIR__ . '/' );
 

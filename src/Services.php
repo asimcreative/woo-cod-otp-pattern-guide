@@ -69,14 +69,18 @@ final class Services {
 		}
 		$provider = new NullProvider();
 		if ( 'log' === Settings::get( 'otp_provider' ) ) {
+			$wc_logs = function_exists( 'wc_get_logger' );
+			// Full codes only on request, and never to error_log(): see LogProvider.
+			$reveal   = $wc_logs && defined( 'WCOP_OTP_LOG_FULL_CODE' ) && true === constant( 'WCOP_OTP_LOG_FULL_CODE' );
 			$provider = new LogProvider(
-				static function ( $line ) {
-					if ( function_exists( 'wc_get_logger' ) ) {
+				static function ( $line ) use ( $wc_logs ) {
+					if ( $wc_logs ) {
 						wc_get_logger()->info( $line, array( 'source' => 'wcop-otp' ) );
 					} else {
 						error_log( $line ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 					}
-				}
+				},
+				$reveal
 			);
 		}
 
