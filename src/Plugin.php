@@ -38,6 +38,41 @@ final class Plugin {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
 		}
+
+		( new Wp\OrderStatus() )->register();
+
+		if ( 'yes' === Settings::get( 'enabled' ) ) {
+			( new Wp\Checkout() )->register();
+		}
+
+		if ( is_admin() ) {
+			( new Wp\OrderMetaBox() )->register();
+			add_filter( 'woocommerce_get_settings_pages', array( __CLASS__, 'settings_page' ) );
+			add_filter( 'plugin_action_links_' . plugin_basename( WCOP_FILE ), array( __CLASS__, 'action_links' ) );
+		}
+	}
+
+	/**
+	 * Add the settings tab.
+	 *
+	 * @param array $pages Settings pages.
+	 * @return array
+	 */
+	public static function settings_page( $pages ) {
+		$pages[] = new Wp\SettingsTab();
+		return $pages;
+	}
+
+	/**
+	 * "Settings" link on the plugins screen.
+	 *
+	 * @param string[] $links Links.
+	 * @return string[]
+	 */
+	public static function action_links( $links ) {
+		$url = admin_url( 'admin.php?page=wc-settings&tab=wcop' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'woo-cod-otp-pattern-guide' ) . '</a>' );
+		return $links;
 	}
 
 	/**
