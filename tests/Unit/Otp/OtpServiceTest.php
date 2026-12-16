@@ -60,7 +60,7 @@ final class OtpServiceTest extends TestCase {
 		$this->assertSame( 300, $sent->expires_in );
 		$this->assertSame( 60, $sent->retry_after );
 		$this->assertSame(
-			array( '[wcop-otp] To +923000000001: 123456 is your Example Store verification code. It expires in 5 minutes. Do not share it with anyone.' ),
+			array( '[wcop-otp] To +923000000001: ****56 is your Example Store verification code. It expires in 5 minutes. Do not share it with anyone.' ),
 			$this->provider->lines()
 		);
 
