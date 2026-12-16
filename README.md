@@ -25,6 +25,7 @@ Every refused COD parcel costs the store the courier charge both ways, packing a
 - [Compatibility](#compatibility)
 - [Development](#development)
 - [FAQ](#faq)
+- [Security](#security)
 - [License](#license)
 
 ## Features
@@ -208,6 +209,10 @@ No. WooCommerce reduces stock on Processing, so stock is reduced when staff conf
 
 **Is the risk score shown to customers?**
 Never. Customers only see the OTP step or "Cash on delivery is not available for this order".
+
+## Security
+
+Found a vulnerability, for example a way around the OTP rules? Please do not open a public issue. Email info@asimsaleem.dev or open a private [GitHub security advisory](https://github.com/asimcreative/woo-cod-otp-pattern-guide/security/advisories/new). See [SECURITY.md](SECURITY.md).
 
 ## License
 

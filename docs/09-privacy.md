@@ -13,7 +13,7 @@ Fraud checks process personal data: phone numbers, addresses, order history and 
 | "Verified" flag | Transient, hashed key | 30 minutes, or until the order is placed |
 | Blacklist: phone and note | `wcop_blacklist` option | Until removed |
 
-Plain OTP codes are never stored. Phone numbers and IP addresses never appear in transient names. The `LogProvider` is the only part that writes codes anywhere, which is why it is for testing only.
+Plain OTP codes are never stored. Phone numbers and IP addresses never appear in transient names. The `LogProvider` is the only part that writes messages to a log, and it masks codes to their last 2 digits unless `WCOP_OTP_LOG_FULL_CODE` is set on a site with WooCommerce logs. It is for testing only.
 
 ## Principles to follow
 

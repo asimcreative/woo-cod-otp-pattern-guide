@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- `LogProvider` wrote every OTP message, code included, in plain text to WooCommerce logs or `error_log()`. Codes (every run of 4 or more digits in the message) are now masked to their last 2 digits, for example `****56`.
+
+### Added
+
+- `WCOP_OTP_LOG_FULL_CODE` constant for local sites that need full codes in the log. It only applies when WooCommerce logs are available; `error_log()` always gets masked codes.
+- `LogProvider::mask_codes()` and tests that check codes never reach the logger or `error_log()` in plain text by default.
+- SECURITY.md with how to report a vulnerability.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
