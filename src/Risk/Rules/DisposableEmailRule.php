@@ -73,14 +73,19 @@ final class DisposableEmailRule implements RuleInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Rule id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'disposable_email';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Evaluate the order.
+	 *
+	 * @param OrderContext $context Order data.
+	 * @return RuleResult|null
 	 */
 	public function evaluate( OrderContext $context ) {
 		$at = strrpos( $context->email, '@' );

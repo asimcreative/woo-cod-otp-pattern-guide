@@ -103,7 +103,7 @@ final class OrderMetaBox {
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
-		$base = array(
+		$base    = array(
 			'action'   => 'wcop_order_action',
 			'order_id' => $order->get_id(),
 		);

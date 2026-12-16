@@ -42,14 +42,20 @@ final class LogProvider implements OtpProviderInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Provider id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'log';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Deliver a message.
+	 *
+	 * @param string $phone_e164 Recipient in E.164 format.
+	 * @param string $message    Message text.
+	 * @return bool
 	 */
 	public function send( $phone_e164, $message ) {
 		$line          = sprintf( '[wcop-otp] To %s: %s', $phone_e164, $message );

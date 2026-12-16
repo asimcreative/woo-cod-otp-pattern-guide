@@ -19,7 +19,10 @@ defined( 'ABSPATH' ) || exit;
 final class TransientStore implements OtpStoreInterface {
 
 	/**
-	 * {@inheritDoc}
+	 * Read a value.
+	 *
+	 * @param string $key Key.
+	 * @return array|null
 	 */
 	public function get( $key ) {
 		$value = get_transient( $key );
@@ -27,14 +30,22 @@ final class TransientStore implements OtpStoreInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Write a value.
+	 *
+	 * @param string $key   Key.
+	 * @param array  $value Value.
+	 * @param int    $ttl   Lifetime in seconds.
+	 * @return void
 	 */
 	public function set( $key, array $value, $ttl ) {
 		set_transient( $key, $value, max( 1, (int) $ttl ) );
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Remove a value.
+	 *
+	 * @param string $key Key.
+	 * @return void
 	 */
 	public function delete( $key ) {
 		delete_transient( $key );

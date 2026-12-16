@@ -146,7 +146,7 @@ final class SettingsTab extends \WC_Settings_Page {
 				'title'       => __( 'Blocked phones', 'woo-cod-otp-pattern-guide' ),
 				'type'        => 'textarea',
 				'css'         => 'min-height:160px;font-family:monospace',
-				'placeholder' => "0300 0000000  # refused 2 parcels",
+				'placeholder' => '0300 0000000  # refused 2 parcels',
 				'desc'        => __( 'One number per line, any format. Text after # is a note. "Fake order" on the order screen adds numbers here.', 'woo-cod-otp-pattern-guide' ),
 			),
 			array(

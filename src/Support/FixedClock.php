@@ -32,7 +32,9 @@ final class FixedClock implements ClockInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Current Unix timestamp.
+	 *
+	 * @return int
 	 */
 	public function now() {
 		return $this->now;

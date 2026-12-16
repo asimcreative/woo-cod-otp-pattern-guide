@@ -49,14 +49,19 @@ final class CityPhoneMismatchRule implements RuleInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Rule id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'city_phone_mismatch';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Evaluate the order.
+	 *
+	 * @param OrderContext $context Order data.
+	 * @return RuleResult|null
 	 */
 	public function evaluate( OrderContext $context ) {
 		$city = trim( $context->city );

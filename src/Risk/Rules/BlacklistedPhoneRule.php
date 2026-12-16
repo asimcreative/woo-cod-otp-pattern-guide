@@ -46,14 +46,19 @@ final class BlacklistedPhoneRule implements RuleInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Rule id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'blacklisted_phone';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Evaluate the order.
+	 *
+	 * @param OrderContext $context Order data.
+	 * @return RuleResult|null
 	 */
 	public function evaluate( OrderContext $context ) {
 		if ( null === $context->phone_e164 || ! $this->blacklist->contains( $context->phone_e164 ) ) {

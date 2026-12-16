@@ -42,7 +42,7 @@ final class ConfirmationLink {
 	}
 
 	/**
-	 * wa.me link, or null when the phone is not a mobile number.
+	 * WhatsApp click-to-chat link, or null when the phone is not a mobile number.
 	 *
 	 * @param string $phone   Phone in any format.
 	 * @param string $message Prefilled text.
@@ -60,7 +60,7 @@ final class ConfirmationLink {
 	}
 
 	/**
-	 * tel: link in E.164, or null when the phone is not valid.
+	 * Phone link (tel:) in E.164, or null when the phone is not valid.
 	 *
 	 * @param string $phone Phone in any format.
 	 * @return string|null

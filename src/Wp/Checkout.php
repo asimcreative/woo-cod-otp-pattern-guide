@@ -178,9 +178,9 @@ final class Checkout {
 			return;
 		}
 
-		$prefix  = ! empty( $data['ship_to_different_address'] ) ? 'shipping_' : 'billing_';
-		$phone   = isset( $data['billing_phone'] ) ? (string) $data['billing_phone'] : '';
-		$context = Services::context(
+		$prefix     = ! empty( $data['ship_to_different_address'] ) ? 'shipping_' : 'billing_';
+		$phone      = isset( $data['billing_phone'] ) ? (string) $data['billing_phone'] : '';
+		$context    = Services::context(
 			array(
 				'phone'   => $phone,
 				'email'   => isset( $data['billing_email'] ) ? $data['billing_email'] : '',
@@ -245,6 +245,7 @@ final class Checkout {
 	 * @return void
 	 */
 	public function save_meta( $order, $data ) {
+		unset( $data ); // Everything needed is already on the order.
 		$e164 = PhoneNormalizer::normalize( $order->get_billing_phone() );
 		if ( null !== $e164 ) {
 			$order->update_meta_data( OrderHistory::META_PHONE, $e164 );
@@ -349,10 +350,10 @@ final class Checkout {
 			return;
 		}
 
-		$address = $order->has_shipping_address()
+		$address      = $order->has_shipping_address()
 			? $order->get_shipping_address_1() . ' ' . $order->get_shipping_address_2()
 			: $order->get_billing_address_1() . ' ' . $order->get_billing_address_2();
-		$context = Services::context(
+		$context      = Services::context(
 			array(
 				'phone'   => $order->get_billing_phone(),
 				'email'   => $order->get_billing_email(),

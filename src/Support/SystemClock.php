@@ -15,7 +15,9 @@ defined( 'ABSPATH' ) || exit;
 final class SystemClock implements ClockInterface {
 
 	/**
-	 * {@inheritDoc}
+	 * Current Unix timestamp.
+	 *
+	 * @return int
 	 */
 	public function now() {
 		return time();

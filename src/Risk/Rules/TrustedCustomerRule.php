@@ -45,14 +45,19 @@ final class TrustedCustomerRule implements RuleInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Rule id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'trusted_customer';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Evaluate the order.
+	 *
+	 * @param OrderContext $context Order data.
+	 * @return RuleResult|null
 	 */
 	public function evaluate( OrderContext $context ) {
 		if ( $context->failed_orders > 0 || $context->completed_orders < $this->min_completed ) {

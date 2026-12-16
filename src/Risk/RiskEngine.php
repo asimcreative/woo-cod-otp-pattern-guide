@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
  * Runs every rule, adds up the scores (clamped to 0..100) and maps the total
  * to a decision with three thresholds:
  *
- *   score <  require_otp           => allow
- *   score >= require_otp           => require_otp
- *   score >= require_confirmation  => require_confirmation (OTP + call/WhatsApp)
- *   score >= block_cod             => block_cod (other payment methods only)
+ * - Below require_otp: allow.
+ * - From require_otp: require_otp.
+ * - From require_confirmation: require_confirmation (OTP + call/WhatsApp).
+ * - From block_cod: block_cod (other payment methods only).
  *
  * A rule that throws is skipped, so one broken custom rule never blocks
  * every checkout.

@@ -51,14 +51,19 @@ final class SuspiciousPhoneRule implements RuleInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Rule id.
+	 *
+	 * @return string
 	 */
 	public function id() {
 		return 'suspicious_phone';
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Evaluate the order.
+	 *
+	 * @param OrderContext $context Order data.
+	 * @return RuleResult|null
 	 */
 	public function evaluate( OrderContext $context ) {
 		if ( null === $context->phone_e164 ) {
@@ -88,9 +93,9 @@ final class SuspiciousPhoneRule implements RuleInterface {
 		$down = true;
 		$len  = strlen( $digits );
 		for ( $i = 1; $i < $len; $i++ ) {
-			$diff  = ( (int) $digits[ $i ] - (int) $digits[ $i - 1 ] + 10 ) % 10;
-			$up    = $up && 1 === $diff;
-			$down  = $down && 9 === $diff;
+			$diff = ( (int) $digits[ $i ] - (int) $digits[ $i - 1 ] + 10 ) % 10;
+			$up   = $up && 1 === $diff;
+			$down = $down && 9 === $diff;
 		}
 		return $len > 1 && ( $up || $down );
 	}

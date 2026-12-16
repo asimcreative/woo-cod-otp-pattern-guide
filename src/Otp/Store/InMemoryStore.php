@@ -40,7 +40,10 @@ final class InMemoryStore implements OtpStoreInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Read a value.
+	 *
+	 * @param string $key Key.
+	 * @return array|null
 	 */
 	public function get( $key ) {
 		if ( ! isset( $this->items[ $key ] ) ) {
@@ -54,7 +57,12 @@ final class InMemoryStore implements OtpStoreInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Write a value.
+	 *
+	 * @param string $key   Key.
+	 * @param array  $value Value.
+	 * @param int    $ttl   Lifetime in seconds.
+	 * @return void
 	 */
 	public function set( $key, array $value, $ttl ) {
 		$this->items[ $key ] = array(
@@ -64,7 +72,10 @@ final class InMemoryStore implements OtpStoreInterface {
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Remove a value.
+	 *
+	 * @param string $key Key.
+	 * @return void
 	 */
 	public function delete( $key ) {
 		unset( $this->items[ $key ] );
