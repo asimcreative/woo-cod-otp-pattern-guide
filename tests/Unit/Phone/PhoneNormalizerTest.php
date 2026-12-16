@@ -22,13 +22,13 @@ final class PhoneNormalizerTest extends TestCase {
 			'local'              => array( '03000000001' ),
 			'local spaced'       => array( '0300 0000001' ),
 			'local dashed'       => array( '0300-0000001' ),
-			'no trunk zero'      => array( '3001234567' ),
+			'no trunk zero'      => array( '3000000001' ),
 			'e164'               => array( '+923000000001' ),
-			'e164 spaced'        => array( '+92 300 1234567' ),
+			'e164 spaced'        => array( '+92 300 0000001' ),
 			'country no plus'    => array( '923000000001' ),
-			'international 0092' => array( '0092 300 1234567' ),
+			'international 0092' => array( '0092 300 0000001' ),
 			'stray zero'         => array( '+92 0300 0000001' ),
-			'dots and brackets'  => array( '(0300) 123.4567' ),
+			'dots and brackets'  => array( '(0300) 000.0001' ),
 		);
 	}
 
@@ -43,30 +43,30 @@ final class PhoneNormalizerTest extends TestCase {
 		return array(
 			'empty'          => array( '' ),
 			'letters'        => array( '0300-CALLNOW' ),
-			'too short'      => array( '0300 12345' ),
-			'too long'       => array( '0300 00000018' ),
+			'too short'      => array( '0300 00000' ),
+			'too long'       => array( '0300 00000001' ),
 			'other country'  => array( '+44 7700 900123' ),
-			'plus in middle' => array( '0300+1234567' ),
+			'plus in middle' => array( '0300+0000001' ),
 			'array'          => array( array( '03000000001' ) ),
 			'null'           => array( null ),
 		);
 	}
 
 	public function test_normalizes_landlines() {
-		$this->assertSame( '+922134567890', PhoneNormalizer::normalize( '(021) 3456 7890' ) );
-		$this->assertSame( '+924235761234', PhoneNormalizer::normalize( '042-35761234' ) );
+		$this->assertSame( '+922130000001', PhoneNormalizer::normalize( '(021) 3000 0001' ) );
+		$this->assertSame( '+924230000002', PhoneNormalizer::normalize( '042-30000002' ) );
 	}
 
 	public function test_is_mobile() {
-		$this->assertTrue( PhoneNormalizer::is_mobile( '0300 0000012' ) );
-		$this->assertFalse( PhoneNormalizer::is_mobile( '021 34567890' ) );
+		$this->assertTrue( PhoneNormalizer::is_mobile( '0345 0000001' ) );
+		$this->assertFalse( PhoneNormalizer::is_mobile( '021 30000001' ) );
 		$this->assertFalse( PhoneNormalizer::is_mobile( 'nope' ) );
 	}
 
 	public function test_local_format() {
 		$this->assertSame( '0300 0000001', PhoneNormalizer::to_local( '+923000000001' ) );
-		$this->assertSame( '021 34567890', PhoneNormalizer::to_local( '+922134567890' ) );
-		$this->assertSame( '0992 123456', PhoneNormalizer::to_local( '0992 123456' ) );
+		$this->assertSame( '021 30000001', PhoneNormalizer::to_local( '+922130000001' ) );
+		$this->assertSame( '0992 300004', PhoneNormalizer::to_local( '0992 300004' ) );
 		$this->assertNull( PhoneNormalizer::to_local( 'x' ) );
 	}
 
@@ -76,13 +76,13 @@ final class PhoneNormalizerTest extends TestCase {
 	}
 
 	public function test_mask_hides_middle_digits() {
-		$this->assertSame( '+92 300 ***4567', PhoneNormalizer::mask( '03000000001' ) );
+		$this->assertSame( '+92 300 ***0001', PhoneNormalizer::mask( '03000000001' ) );
 		$this->assertSame( '***', PhoneNormalizer::mask( 'bad' ) );
 	}
 
 	public function test_landline_area_code() {
-		$this->assertSame( '21', PhoneNormalizer::landline_area_code( '021 34567890' ) );
-		$this->assertSame( '992', PhoneNormalizer::landline_area_code( '0992 123456' ) );
+		$this->assertSame( '21', PhoneNormalizer::landline_area_code( '021 30000001' ) );
+		$this->assertSame( '992', PhoneNormalizer::landline_area_code( '0992 300004' ) );
 		$this->assertNull( PhoneNormalizer::landline_area_code( '0300 0000001' ) );
 	}
 }

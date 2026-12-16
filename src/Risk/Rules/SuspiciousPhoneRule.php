@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * - a number that is not a Pakistani phone at all scores highest,
  * - a landline scores a little (no OTP or WhatsApp possible),
  * - a mobile whose 7-digit subscriber part is one repeated digit
- *   (0300 0000000) or a straight run (0300 0000001, 0300 0000004) scores
+ *   (0300 0000000) or a straight run (0300 2345678, 0300 8765432) scores
  *   as a likely placeholder.
  */
 final class SuspiciousPhoneRule implements RuleInterface {

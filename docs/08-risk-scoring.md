@@ -17,7 +17,7 @@ Decision: require confirmation
 | `blacklisted_phone` | +100 | Phone is on the blacklist. |
 | `failed_orders` | +30 each, max 90 | Earlier orders from this phone ended Failed, Cancelled or Refunded (filter `wcop_failed_statuses` to add your "Returned" status). |
 | `first_order_high_value` | +25 | First order from this phone and total at or above 15,000. |
-| `suspicious_phone` | +40 / +15 / +30 | Not a Pakistani number / a landline / a placeholder such as 0300 0000000 or 0300 0000001. |
+| `suspicious_phone` | +40 / +15 / +30 | Not a Pakistani number / a landline / a placeholder such as 0300 0000000 or 0300 2345678. |
 | `city_phone_mismatch` | +20 | City has no letters or is under 3 characters, or a landline's area code belongs to another city (042 is Lahore, not Karachi). Mobile numbers are not tied to a city, so they are never compared. |
 | `repeat_orders` | +15 each, max 45 | Other orders from this phone in the last 24 hours. |
 | `disposable_email` | +20 | Email on a throwaway domain (mailinator.com, yopmail.com and similar), subdomains included. |

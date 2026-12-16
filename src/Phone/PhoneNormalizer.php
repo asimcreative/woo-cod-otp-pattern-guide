@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * blacklist entry, OTP challenge and order history.
  *
  * Accepted input (spaces, dashes, dots and brackets are ignored):
- *   0300 0000001, 03000000001, 300-1234567, +92 300 1234567, 92 300 1234567,
- *   0092 300 1234567, (021) 3456 7890 (landline).
+ *   0300 0000001, 03000000001, 300-0000001, +92 300 0000001, 92 300 0000001,
+ *   0092 300 0000001, (021) 3000 0001 (landline).
  *
  * Mobile numbers are 3XX followed by 7 digits (10 national digits). Landlines
  * have an area code (2 to 4 digits, never starting with 3) and are 9 to 10
@@ -75,7 +75,7 @@ final class PhoneNormalizer {
 	}
 
 	/**
-	 * Local display format: "0300 0000001" for mobiles, "021 34567890" for
+	 * Local display format: "0300 0000001" for mobiles, "021 30000001" for
 	 * landlines in the known area code list, otherwise "0" + national digits.
 	 *
 	 * @param string $input Raw or normalised phone.
@@ -108,7 +108,7 @@ final class PhoneNormalizer {
 	}
 
 	/**
-	 * Masked form for logs and screens: "+92 300 ***4567".
+	 * Masked form for logs and screens: "+92 300 ***0001".
 	 *
 	 * @param string $input Raw or normalised phone.
 	 * @return string

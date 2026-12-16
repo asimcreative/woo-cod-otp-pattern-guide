@@ -13,13 +13,13 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Immutable list of blocked phone numbers, keyed by E.164 so "0300 0000001"
- * and "+92-300-1234567" are the same entry.
+ * and "+92-300-0000001" are the same entry.
  *
  * Stored in WordPress as a plain textarea option, one number per line, with
  * an optional note after "#":
  *
  *   0300 0000001  # refused 3 parcels, Dec 2026
- *   +92 311 7654321
+ *   +92 311 0000002
  */
 final class Blacklist {
 

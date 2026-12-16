@@ -19,7 +19,7 @@ abstract class RuleTestCase extends TestCase {
 		return OrderContext::from_array(
 			array_merge(
 				array(
-					'phone'   => '0300 0000003',
+					'phone'   => '0300 0000005',
 					'email'   => 'customer@example.com',
 					'city'    => 'Karachi',
 					'address' => 'House 12, Street 4, Block B, Gulshan-e-Iqbal',

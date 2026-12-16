@@ -13,17 +13,17 @@ final class SuspiciousPhoneRuleTest extends RuleTestCase {
 		$rule = new SuspiciousPhoneRule();
 		$this->assertNull( $rule->evaluate( $this->ctx() ) );
 		$this->assertScore( 40, $rule, $this->ctx( array( 'phone' => '12345' ) ) );
-		$this->assertScore( 15, $rule, $this->ctx( array( 'phone' => '021 34567890' ) ) );
+		$this->assertScore( 15, $rule, $this->ctx( array( 'phone' => '021 30000001' ) ) );
 
 		$result = $this->assertScore( 30, $rule, $this->ctx( array( 'phone' => '0300 0000000' ) ) );
 		$this->assertSame( 'Phone looks like a placeholder (0300 0000000)', $result->reason );
-		$this->assertScore( 30, $rule, $this->ctx( array( 'phone' => '0300 0000011' ) ) );
-		$this->assertScore( 30, $rule, $this->ctx( array( 'phone' => '0300 0000013' ) ) );
+		$this->assertScore( 30, $rule, $this->ctx( array( 'phone' => '0333 2345678' ) ) );
+		$this->assertScore( 30, $rule, $this->ctx( array( 'phone' => '0345 8765432' ) ) );
 	}
 
 	public function test_custom_scores() {
 		$rule = new SuspiciousPhoneRule( array( 'landline' => 0 ) );
-		$this->assertSame( 0, $rule->evaluate( $this->ctx( array( 'phone' => '042 35761234' ) ) )->score );
+		$this->assertSame( 0, $rule->evaluate( $this->ctx( array( 'phone' => '042 30000002' ) ) )->score );
 	}
 
 	/**

@@ -65,7 +65,7 @@ final class OtpServiceTest extends TestCase {
 		);
 
 		$this->assertFalse( $otp->is_verified( self::PHONE ) );
-		$this->assertTrue( $otp->verify( '+92 300 1234567', '123 456' )->is_verified() );
+		$this->assertTrue( $otp->verify( '+92 300 0000001', '123 456' )->is_verified() );
 		$this->assertTrue( $otp->is_verified( '03000000001' ) );
 	}
 
@@ -75,7 +75,7 @@ final class OtpServiceTest extends TestCase {
 
 		$dump = json_encode( $this->store->all() ) . implode( ' ', array_keys( $this->store->all() ) );
 		$this->assertStringNotContainsString( '123456', $dump );
-		$this->assertStringNotContainsString( '3001234567', $dump );
+		$this->assertStringNotContainsString( '3000000001', $dump );
 		$this->assertStringNotContainsString( '203.0.113.5', $dump );
 
 		foreach ( array_keys( $this->store->all() ) as $key ) {
@@ -121,7 +121,7 @@ final class OtpServiceTest extends TestCase {
 	public function test_code_for_another_phone_does_not_match() {
 		$otp = $this->service();
 		$otp->send( self::PHONE );
-		$this->assertSame( VerifyResult::NOT_FOUND, $otp->verify( '0300 0000009', '123456' )->status );
+		$this->assertSame( VerifyResult::NOT_FOUND, $otp->verify( '0311 0000002', '123456' )->status );
 	}
 
 	public function test_resend_cooldown() {
@@ -164,7 +164,7 @@ final class OtpServiceTest extends TestCase {
 
 	public function test_rate_limit_per_ip_across_phones() {
 		$otp    = $this->service( array( 'max_sends_per_ip' => 2 ) );
-		$phones = array( '03000000005', '03000000006', '03000000007' );
+		$phones = array( '03000000011', '03000000012', '03000000013' );
 
 		$this->assertTrue( $otp->send( $phones[0], '198.51.100.7' )->is_sent() );
 		$this->assertTrue( $otp->send( $phones[1], '198.51.100.7' )->is_sent() );
@@ -174,7 +174,7 @@ final class OtpServiceTest extends TestCase {
 
 	public function test_rejects_landlines_and_invalid_numbers() {
 		$otp = $this->service();
-		$this->assertSame( SendResult::INVALID_PHONE, $otp->send( '021 34567890' )->status );
+		$this->assertSame( SendResult::INVALID_PHONE, $otp->send( '021 30000001' )->status );
 		$this->assertSame( SendResult::INVALID_PHONE, $otp->send( 'not a phone' )->status );
 		$this->assertSame( VerifyResult::INVALID_PHONE, $otp->verify( 'not a phone', '1' )->status );
 		$this->assertSame( array(), $this->provider->lines() );

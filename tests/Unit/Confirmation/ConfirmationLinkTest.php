@@ -32,14 +32,14 @@ final class ConfirmationLinkTest extends TestCase {
 		$this->assertSame( 'https://wa.me/923000000001', ConfirmationLink::whatsapp_url( '0300 0000001' ) );
 		$this->assertSame(
 			'https://wa.me/923000000001?text=Order%20%231042%3A%20reply%20YES%0Aor%20NO%20%26%20thanks',
-			ConfirmationLink::whatsapp_url( '+92 300 1234567', "Order #1042: reply YES\nor NO & thanks" )
+			ConfirmationLink::whatsapp_url( '+92 300 0000001', "Order #1042: reply YES\nor NO & thanks" )
 		);
-		$this->assertNull( ConfirmationLink::whatsapp_url( '021 34567890', 'x' ) );
+		$this->assertNull( ConfirmationLink::whatsapp_url( '021 30000001', 'x' ) );
 		$this->assertNull( ConfirmationLink::whatsapp_url( 'nope' ) );
 	}
 
 	public function test_tel_url() {
-		$this->assertSame( 'tel:+922134567890', ConfirmationLink::tel_url( '(021) 3456 7890' ) );
+		$this->assertSame( 'tel:+922130000001', ConfirmationLink::tel_url( '(021) 3000 0001' ) );
 		$this->assertNull( ConfirmationLink::tel_url( '' ) );
 	}
 }

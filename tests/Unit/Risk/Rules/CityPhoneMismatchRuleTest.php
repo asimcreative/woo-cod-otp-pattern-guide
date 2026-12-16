@@ -23,12 +23,12 @@ final class CityPhoneMismatchRuleTest extends RuleTestCase {
 
 	public function test_landline_area_code_against_city() {
 		$rule = new CityPhoneMismatchRule( 10, 25 );
-		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '021 34567890', 'city' => 'Karachi' ) ) ) );
-		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '051 2345678', 'city' => 'Rawalpindi Cantt' ) ) ) );
-		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '0992 123456', 'city' => 'Abbottabad' ) ) ) );
-		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '0244 123456', 'city' => 'Nawabshah' ) ) ), 'Unknown area codes are ignored' );
+		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '021 30000001', 'city' => 'Karachi' ) ) ) );
+		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '051 2000003', 'city' => 'Rawalpindi Cantt' ) ) ) );
+		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '0992 300004', 'city' => 'Abbottabad' ) ) ) );
+		$this->assertNull( $rule->evaluate( $this->ctx( array( 'phone' => '0244 300005', 'city' => 'Nawabshah' ) ) ), 'Unknown area codes are ignored' );
 
-		$result = $this->assertScore( 25, $rule, $this->ctx( array( 'phone' => '042 35761234', 'city' => 'Karachi' ) ) );
+		$result = $this->assertScore( 25, $rule, $this->ctx( array( 'phone' => '042 30000002', 'city' => 'Karachi' ) ) );
 		$this->assertSame( 'Landline area code 042 is Lahore, but the city is "Karachi"', $result->reason );
 	}
 }

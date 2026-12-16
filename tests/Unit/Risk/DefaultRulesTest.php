@@ -17,12 +17,12 @@ use PHPUnit\Framework\TestCase;
 final class DefaultRulesTest extends TestCase {
 
 	private function assess( array $data ) {
-		$engine = new RiskEngine( DefaultRules::create( Blacklist::from_text( '0300 0000010 # refused 3 parcels' ) ) );
+		$engine = new RiskEngine( DefaultRules::create( Blacklist::from_text( '0311 0000006 # refused 3 parcels' ) ) );
 		return $engine->assess(
 			OrderContext::from_array(
 				array_merge(
 					array(
-						'phone'   => '0300 0000003',
+						'phone'   => '0300 0000005',
 						'email'   => 'customer@example.com',
 						'city'    => 'Lahore',
 						'address' => 'House 7, Street 2, Model Town',
@@ -64,7 +64,7 @@ final class DefaultRulesTest extends TestCase {
 	}
 
 	public function test_blacklisted_phone_blocks_cod() {
-		$result = $this->assess( array( 'phone' => '+92 311 7654329' ) );
+		$result = $this->assess( array( 'phone' => '+92 311 0000006' ) );
 		$this->assertSame( Decision::BLOCK_COD, $result->decision );
 		$this->assertTrue( $result->matched( 'blacklisted_phone' ) );
 	}
