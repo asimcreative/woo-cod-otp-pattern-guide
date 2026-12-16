@@ -174,14 +174,13 @@ final class Services {
 	}
 
 	/**
-	 * Build the risk context from checkout fields plus order history, and
-	 * assess it.
+	 * Risk context from checkout fields plus this phone's order history.
 	 *
 	 * @param array $data          Keys: phone, email, city, address, total, ip.
 	 * @param int   $exclude_order Current order id, if it already exists.
-	 * @return Assessment
+	 * @return OrderContext
 	 */
-	public static function assess( array $data, $exclude_order = 0 ) {
+	public static function context( array $data, $exclude_order = 0 ) {
 		$history = OrderHistory::counts( isset( $data['phone'] ) ? $data['phone'] : '', (int) Settings::get( 'recent_window_hours' ), $exclude_order );
 
 		/**
@@ -189,16 +188,25 @@ final class Services {
 		 *
 		 * @param array $context_data Checkout data merged with order history counts.
 		 */
-		$context_data = (array) apply_filters( 'wcop_risk_context', array_merge( $data, $history ) );
-		$assessment   = self::risk_engine()->assess( OrderContext::from_array( $context_data ) );
+		return OrderContext::from_array( (array) apply_filters( 'wcop_risk_context', array_merge( $data, $history ) ) );
+	}
+
+	/**
+	 * Assess a context.
+	 *
+	 * @param OrderContext $context Context.
+	 * @return Assessment
+	 */
+	public static function assess( OrderContext $context ) {
+		$assessment = self::risk_engine()->assess( $context );
 
 		/**
 		 * Inspect or change the final assessment.
 		 *
-		 * @param Assessment $assessment   Result.
-		 * @param array      $context_data Data that was assessed.
+		 * @param Assessment   $assessment Result.
+		 * @param OrderContext $context    Data that was assessed.
 		 */
-		$filtered = apply_filters( 'wcop_assessment', $assessment, $context_data );
+		$filtered = apply_filters( 'wcop_assessment', $assessment, $context );
 		return $filtered instanceof Assessment ? $filtered : $assessment;
 	}
 }
