@@ -1,0 +1,51 @@
+{
+    "name": "asimcreative/woo-cod-otp-pattern-guide",
+    "description": "Guide and reference WooCommerce plugin for reducing fake cash-on-delivery orders: phone OTP pattern, WhatsApp order confirmation, phone blacklist, COD fee and limits, and a risk scoring rules engine.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/asimcreative/woo-cod-otp-pattern-guide",
+    "keywords": [
+        "wordpress",
+        "woocommerce",
+        "cash-on-delivery",
+        "cod",
+        "otp",
+        "fraud-prevention",
+        "risk-scoring",
+        "pakistan"
+    ],
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimSaleem\\WooCodOtp\\": "src/",
+            "AsimSaleem\\WooCodOtp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
