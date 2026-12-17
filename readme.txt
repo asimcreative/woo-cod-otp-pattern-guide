@@ -56,17 +56,41 @@ The full guide is in the plugin's GitHub repository: https://github.com/asimcrea
 
 == Frequently Asked Questions ==
 
-= Does it send SMS? =
+= Is it free? =
 
-Not by itself. Add a provider for your SMS gateway with the `wcop_otp_provider` filter. Without one, orders that need an OTP are held for manual confirmation.
+Yes. The guide and the reference plugin are free and open source under the GPL v2 or later, and the plugin needs no paid API keys.
+
+= Does it send SMS out of the box? =
+
+No. It ships with a null provider (sends nothing, holds risky orders for confirmation) and a log provider for testing. Sending real SMS means adding a small provider for your gateway with the `wcop_otp_provider` filter. That keeps the plugin free of paid API keys and lets you switch gateway at any time.
+
+= Will honest customers be annoyed? =
+
+With the defaults, a normal order from a real phone and address scores 0 and sees nothing new. Returning customers with completed orders get negative points, so even their big orders skip the OTP.
+
+= Why phone numbers and not emails or IP addresses? =
+
+The courier needs a working phone, so it is the one detail fake orders cannot avoid. Emails are free to create and mobile networks share IPs between many users.
+
+= Can I use it outside Pakistan? =
+
+The engine works anywhere, but `PhoneNormalizer` and the landline area code list are Pakistani. For another country, replace the normaliser and adjust `SuspiciousPhoneRule` and `CityPhoneMismatchRule`.
+
+= Is a WhatsApp Business account required? =
+
+No. The confirmation button uses `wa.me` click-to-chat links, which open in the staff member's own WhatsApp with the message filled in.
+
+= Does "Awaiting confirmation" hold stock? =
+
+No. WooCommerce reduces stock on Processing, so stock is reduced when staff confirm. Confirm quickly for fast-selling items.
 
 = Is the risk score shown to customers? =
 
-No. Customers only see the OTP step or a message that cash on delivery is not available for the order.
+Never. Customers only see the OTP step or "Cash on delivery is not available for this order".
 
-= Does it work with HPOS? =
+= Does it work with HPOS and the checkout block? =
 
-Yes. Orders are only read and written through WooCommerce's order API.
+Yes. Orders are only read and written through `WC_Order` and `wc_get_orders()`, and HPOS and cart/checkout blocks compatibility is declared. Block checkout has no OTP step, so orders that would need one are held in Awaiting confirmation instead.
 
 == Changelog ==
 
