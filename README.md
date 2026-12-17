@@ -8,6 +8,8 @@ cd wp-content/plugins && git clone https://github.com/asimcreative/woo-cod-otp-p
 
 [![CI](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility) [![No paid APIs](https://img.shields.io/badge/paid%20APIs-none-brightgreen.svg)](docs/04-otp-providers.md)
 
+![Order screen on a local test store (WordPress 7.2, WooCommerce 11.3): the COD check box shows risk score 30/100, decision "require confirmation", the reason (placeholder-looking phone), WhatsApp and call buttons, and Confirmed / Fake order buttons; the order is in "Awaiting confirmation"](docs/screenshot-order-cod-check.png)
+
 Every refused COD parcel costs the store the courier charge both ways, packing and days of stock in transit. Sending an OTP or calling every customer fixes that but adds cost and friction for the honest majority. The pattern here scores each COD order with small, explainable rules and only asks for an OTP, a confirmation call or another payment method when the score says it is worth it.
 
 ## Contents
@@ -68,6 +70,12 @@ COD checkout ─► normalise phone ─► COD limits + blacklist ─► risk ru
 ```
 
 The engine (`src/Phone`, `src/Otp`, `src/Blacklist`, `src/Risk`, `src/Cod`, `src/Confirmation`) is plain PHP with no WordPress calls, so it is fully unit-tested. The WooCommerce glue in `src/Wp` is thin: checkout validation, the COD gateway filter, the fee, order meta and the order screen box.
+
+## Screenshots
+
+![WooCommerce, Settings, COD protection tab with the score thresholds for OTP, confirmation and hiding COD, and the OTP provider setting](docs/screenshot-settings.png)
+
+Screenshots are from a local test store (WordPress 7.2, WooCommerce 11.3) with sample products and a test order.
 
 ## Requirements
 
