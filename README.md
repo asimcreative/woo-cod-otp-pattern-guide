@@ -1,6 +1,10 @@
 # WooCommerce COD OTP and Fake Order Prevention: Pattern Guide and Reference Plugin
 
-Reduce fake and refused **cash on delivery (COD) orders in WooCommerce** with phone OTP verification, WhatsApp or call order confirmation, a phone blacklist, COD fees and limits, and an explainable risk scoring engine. A practical guide plus a working, unit-tested reference plugin, built for Pakistan (PKR, 03XX mobile numbers, Urdu addresses) and useful anywhere COD is common.
+**Woo COD OTP Pattern** is a free, open-source guide and reference WooCommerce plugin for stores that take cash on delivery (COD) that reduces fake and refused COD orders with phone OTP verification, WhatsApp or call order confirmation, a phone blacklist, COD fees and limits, and an explainable risk scoring engine. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev) for Pakistan (PKR, 03XX mobile numbers, Urdu addresses) and is useful anywhere COD is common.
+
+```bash
+cd wp-content/plugins && git clone https://github.com/asimcreative/woo-cod-otp-pattern-guide.git
+```
 
 [![CI](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility) [![No paid APIs](https://img.shields.io/badge/paid%20APIs-none-brightgreen.svg)](docs/04-otp-providers.md)
 
@@ -183,19 +187,41 @@ The tests never sleep: `FixedClock` and `InMemoryStore` make expiry, cooldown an
 
 ## FAQ
 
-**Does it send SMS out of the box?** No. It ships with a null provider (sends nothing, holds risky orders for confirmation) and a log provider for testing. Sending real SMS means writing a 20-line provider for your gateway; see [chapter 4](docs/04-otp-providers.md). That keeps the plugin free of paid API keys and lets you switch gateway at any time.
+### Is it free?
 
-**Will honest customers be annoyed?** With the defaults, a normal order from a real phone and address scores 0 and sees nothing new. Returning customers with completed orders get negative points, so even their big orders skip the OTP.
+Yes. The guide and the reference plugin are free and open source under the GPL v2 or later, and the plugin needs no paid API keys.
 
-**Why phone numbers and not emails or IP addresses?** The courier needs a working phone, so it is the one detail fake orders cannot avoid. Emails are free to create and mobile networks share IPs between many users. See [chapter 6](docs/06-blacklist.md).
+### Does it send SMS out of the box?
 
-**Can I use it outside Pakistan?** The engine works anywhere, but `PhoneNormalizer` and the landline area code list are Pakistani. For another country, replace the normaliser and adjust `SuspiciousPhoneRule` and `CityPhoneMismatchRule`.
+No. It ships with a null provider (sends nothing, holds risky orders for confirmation) and a log provider for testing. Sending real SMS means writing a 20-line provider for your gateway; see [chapter 4](docs/04-otp-providers.md). That keeps the plugin free of paid API keys and lets you switch gateway at any time.
 
-**Is a WhatsApp Business account required?** No. The confirmation button uses `wa.me` click-to-chat links, which open in the staff member's own WhatsApp with the message filled in.
+### Will honest customers be annoyed?
 
-**Does "Awaiting confirmation" hold stock?** No. WooCommerce reduces stock on Processing, so stock is reduced when staff confirm. Confirm quickly for fast-selling items.
+With the defaults, a normal order from a real phone and address scores 0 and sees nothing new. Returning customers with completed orders get negative points, so even their big orders skip the OTP.
 
-**Is the risk score shown to customers?** Never. Customers only see the OTP step or "Cash on delivery is not available for this order".
+### Why phone numbers and not emails or IP addresses?
+
+The courier needs a working phone, so it is the one detail fake orders cannot avoid. Emails are free to create and mobile networks share IPs between many users. See [chapter 6](docs/06-blacklist.md).
+
+### Can I use it outside Pakistan?
+
+The engine works anywhere, but `PhoneNormalizer` and the landline area code list are Pakistani. For another country, replace the normaliser and adjust `SuspiciousPhoneRule` and `CityPhoneMismatchRule`.
+
+### Is a WhatsApp Business account required?
+
+No. The confirmation button uses `wa.me` click-to-chat links, which open in the staff member's own WhatsApp with the message filled in.
+
+### Does "Awaiting confirmation" hold stock?
+
+No. WooCommerce reduces stock on Processing, so stock is reduced when staff confirm. Confirm quickly for fast-selling items.
+
+### Is the risk score shown to customers?
+
+Never. Customers only see the OTP step or "Cash on delivery is not available for this order".
+
+### Does it work with HPOS and the checkout block?
+
+Yes. Orders are only read and written through `WC_Order` and `wc_get_orders()`, and HPOS and cart/checkout blocks compatibility is declared. Block checkout has no OTP step, so orders that would need one are held in Awaiting confirmation instead.
 
 ## Security
 
@@ -205,4 +231,4 @@ Found a vulnerability, for example a way around the OTP rules? Please do not ope
 
 GPL-2.0-or-later. Copyright (c) 2026 [Muhammad Asim Saleem](https://www.asimsaleem.dev). See [LICENSE](LICENSE).
 
-Built by [Asim Saleem](https://www.asimsaleem.dev).
+Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
