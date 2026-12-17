@@ -2,12 +2,12 @@
 
 Reduce fake and refused **cash on delivery (COD) orders in WooCommerce** with phone OTP verification, WhatsApp or call order confirmation, a phone blacklist, COD fees and limits, and an explainable risk scoring engine. A practical guide plus a working, unit-tested reference plugin, built for Pakistan (PKR, 03XX mobile numbers, Urdu addresses) and useful anywhere COD is common.
 
+[![CI](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-cod-otp-pattern-guide/actions/workflows/ci.yml)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
 [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/)
 [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility)
-[![Tests: PHPUnit](https://img.shields.io/badge/tests-PHPUnit-informational.svg)](tests/Unit)
 [![No paid APIs](https://img.shields.io/badge/paid%20APIs-none-brightgreen.svg)](docs/04-otp-providers.md)
 
 Every refused COD parcel costs the store the courier charge both ways, packing and days of stock in transit. Sending an OTP or calling every customer fixes that but adds cost and friction for the honest majority. The pattern here scores each COD order with small, explainable rules and only asks for an OTP, a confirmation call or another payment method when the score says it is worth it.
