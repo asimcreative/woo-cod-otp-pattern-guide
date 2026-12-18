@@ -118,7 +118,17 @@ final class OtpServiceTest extends TestCase {
 		$this->assertSame( VerifyResult::INVALID_CODE, $otp->verify( self::PHONE, 'abc' )->status );
 	}
 
-	public function test_code_for_another_phone_does_not_match() {
+	public function test_urdu_and_arabic_indic_digits_are_accepted() {
+		$otp = $this->service();
+		$otp->send( self::PHONE );
+		$this->assertTrue( $otp->verify( self::PHONE, "\u{06F1}\u{06F2}\u{06F3} \u{06F4}\u{06F5}\u{06F6}" )->is_verified() );
+
+		$this->clock->advance( 60 );
+		$otp->send( self::PHONE );
+		$this->assertTrue( $otp->verify( self::PHONE, "\u{0666}\u{0665}\u{0664}\u{0663}\u{0662}\u{0661}" )->is_verified() );
+	}
+
+		public function test_code_for_another_phone_does_not_match() {
 		$otp = $this->service();
 		$otp->send( self::PHONE );
 		$this->assertSame( VerifyResult::NOT_FOUND, $otp->verify( '0311 0000002', '123456' )->status );

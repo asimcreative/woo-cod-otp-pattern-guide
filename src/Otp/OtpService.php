@@ -198,7 +198,8 @@ final class OtpService {
 	 * Check a code typed by the customer.
 	 *
 	 * @param string $phone Phone as typed.
-	 * @param string $code  Code as typed (spaces and dashes are ignored).
+	 * @param string $code  Code as typed (spaces and dashes are ignored, Urdu
+	 *                      and Arabic-Indic digits count as 0-9).
 	 * @return VerifyResult
 	 */
 	public function verify( $phone, $code ) {
@@ -222,7 +223,7 @@ final class OtpService {
 			return new VerifyResult( VerifyResult::TOO_MANY_ATTEMPTS );
 		}
 
-		$code = preg_replace( '/[\s\-]/', '', (string) $code );
+		$code = preg_replace( '/[\s\-]/', '', self::ascii_digits( (string) $code ) );
 		if ( 1 === preg_match( '/^[0-9]+$/', $code ) && hash_equals( (string) $challenge['hash'], $this->hash_code( $e164, $code ) ) ) {
 			$this->store->delete( $key );
 			$this->store->set( $this->key( 'verified', $e164 ), array( 'at' => $now ), max( 1, $this->config['verified_ttl'] ) );
@@ -284,6 +285,23 @@ final class OtpService {
 			$code .= (string) random_int( 0, 9 );
 		}
 		return $code;
+	}
+
+	/**
+	 * Convert Urdu (Extended Arabic-Indic, U+06F0-U+06F9) and Arabic-Indic
+	 * (U+0660-U+0669) digits to ASCII, so a code typed on an Urdu keyboard
+	 * is not counted as a wrong attempt.
+	 *
+	 * @param string $text Text as typed.
+	 * @return string
+	 */
+	private static function ascii_digits( $text ) {
+		$map = array();
+		for ( $i = 0; $i <= 9; $i++ ) {
+			$map[ html_entity_decode( '&#' . ( 0x06F0 + $i ) . ';', ENT_QUOTES, 'UTF-8' ) ] = (string) $i;
+			$map[ html_entity_decode( '&#' . ( 0x0660 + $i ) . ';', ENT_QUOTES, 'UTF-8' ) ] = (string) $i;
+		}
+		return strtr( $text, $map );
 	}
 
 	/**
