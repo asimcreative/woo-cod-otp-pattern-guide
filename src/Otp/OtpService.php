@@ -288,13 +288,6 @@ final class OtpService {
 	}
 
 	/**
-	 * HMAC of phone and code.
-	 *
-	 * @param string $e164 Phone.
-	 * @param string $code Code.
-	 * @return string
-	 */
-	/**
 	 * Convert Urdu (Extended Arabic-Indic, U+06F0-U+06F9) and Arabic-Indic
 	 * (U+0660-U+0669) digits to ASCII, so a code typed on an Urdu keyboard
 	 * is not counted as a wrong attempt.
@@ -311,7 +304,14 @@ final class OtpService {
 		return strtr( $text, $map );
 	}
 
-		private function hash_code( $e164, $code ) {
+	/**
+	 * HMAC of phone and code.
+	 *
+	 * @param string $e164 Phone.
+	 * @param string $code Code.
+	 * @return string
+	 */
+	private function hash_code( $e164, $code ) {
 		return hash_hmac( 'sha256', $e164 . '|' . $code, $this->secret );
 	}
 
