@@ -26,6 +26,14 @@ final class BlacklistTest extends TestCase {
 		$this->assertNull( $list->note( '03330000000' ) );
 	}
 
+	public function test_keeps_numbers_pasted_from_whatsapp() {
+		$text = "\u{202A}+92 300 0000001\u{202C}  # refused twice\n0311\u{00A0}0000002";
+
+		$this->assertSame( array(), Blacklist::invalid_lines( $text ) );
+		$this->assertTrue( Blacklist::from_text( $text )->contains( '03000000001' ) );
+		$this->assertSame( "0300 0000001  # refused twice\n0311 0000002", Blacklist::from_text( $text )->to_text() );
+	}
+
 	public function test_reports_invalid_lines() {
 		$this->assertSame( array( 'not a number' ), Blacklist::invalid_lines( self::TEXT ) );
 	}

@@ -29,6 +29,11 @@ final class PhoneNormalizerTest extends TestCase {
 			'international 0092' => array( '0092 300 0000001' ),
 			'stray zero'         => array( '+92 0300 0000001' ),
 			'dots and brackets'  => array( '(0300) 000.0001' ),
+			'direction marks'    => array( "\u{202A}+92 300 0000001\u{202C}" ),
+			'non-breaking space' => array( "0300\u{00A0}0000001" ),
+			'zero-width space'   => array( "\u{200B}03000000001" ),
+			'en dash'            => array( "0300\u{2013}0000001" ),
+			'urdu digits'        => array( "\u{06F0}\u{06F3}\u{06F0}\u{06F0} \u{06F0}\u{06F0}\u{06F0}\u{06F0}\u{06F0}\u{06F0}\u{06F1}" ),
 		);
 	}
 
@@ -47,6 +52,7 @@ final class PhoneNormalizerTest extends TestCase {
 			'too long'       => array( '0300 00000001' ),
 			'other country'  => array( '+44 7700 900123' ),
 			'plus in middle' => array( '0300+0000001' ),
+			'not utf-8'      => array( "0300 000000\xC3" ),
 			'array'          => array( array( '03000000001' ) ),
 			'null'           => array( null ),
 		);

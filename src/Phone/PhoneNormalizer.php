@@ -7,6 +7,8 @@
 
 namespace AsimSaleem\WooCodOtp\Phone;
 
+use AsimSaleem\WooCodOtp\Support\Text;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -17,6 +19,9 @@ defined( 'ABSPATH' ) || exit;
  * Accepted input (spaces, dashes, dots and brackets are ignored):
  *   0300 0000001, 03000000001, 300-0000001, +92 300 0000001, 92 300 0000001,
  *   0092 300 0000001, (021) 3000 0001 (landline).
+ *
+ * Invisible characters from copying a number out of WhatsApp or a contact card
+ * are ignored too, and Urdu or Arabic-Indic digits count as 0-9.
  *
  * Mobile numbers are 3XX followed by 7 digits (10 national digits). Landlines
  * have an area code (2 to 4 digits, never starting with 3) and are 9 to 10
@@ -145,7 +150,7 @@ final class PhoneNormalizer {
 		if ( ! is_string( $input ) && ! is_int( $input ) ) {
 			return null;
 		}
-		$raw = trim( (string) $input );
+		$raw = trim( Text::ascii_digits( Text::plain( (string) $input ) ) );
 		if ( '' === $raw ) {
 			return null;
 		}
