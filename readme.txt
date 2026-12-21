@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,11 @@ Never. Customers only see the OTP step or "Cash on delivery is not available for
 Yes. Orders are only read and written through `WC_Order` and `wc_get_orders()`, and HPOS and cart/checkout blocks compatibility is declared. Block checkout has no OTP step, so orders that would need one are held in Awaiting confirmation instead.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fixed: OTP codes typed with Urdu or Arabic-Indic digits are accepted.
+* Fixed: phone numbers pasted from WhatsApp or a contact card (invisible direction marks, non-breaking spaces, long dashes) are read correctly, for example in the blacklist.
+* Fixed: the customer gets the "Processing order" email when an order held for confirmation is confirmed.
 
 = 1.0.1 =
 * Security: the log provider masks OTP codes (last 2 digits only) instead of writing them in plain text. Full codes can be shown on local sites with WCOP_OTP_LOG_FULL_CODE, in WooCommerce logs only.
