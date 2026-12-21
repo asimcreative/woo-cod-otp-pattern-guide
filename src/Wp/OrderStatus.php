@@ -12,8 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers wc-awaiting-confirm for COD orders that staff must confirm by
  * call or WhatsApp before packing. Stock is not reduced in this status
- * (WooCommerce reduces it on processing / on-hold), and the admin "New order"
- * email is still sent so staff know there is something to confirm.
+ * (WooCommerce reduces it on processing / on-hold), the admin "New order"
+ * email is still sent so staff know there is something to confirm, and the
+ * customer gets the "Processing order" email once the order is confirmed.
  */
 final class OrderStatus {
 
@@ -31,6 +32,7 @@ final class OrderStatus {
 		add_filter( 'woocommerce_valid_order_statuses_for_cancel', array( $this, 'allow' ) );
 		add_filter( 'woocommerce_valid_order_statuses_for_payment_complete', array( $this, 'allow' ) );
 		add_action( 'woocommerce_order_status_pending_to_' . self::SLUG, array( $this, 'send_new_order_email' ) );
+		add_action( 'woocommerce_order_status_' . self::SLUG . '_to_processing', array( $this, 'send_processing_email' ) );
 	}
 
 	/**
@@ -91,9 +93,33 @@ final class OrderStatus {
 	 * @return void
 	 */
 	public function send_new_order_email( $order_id ) {
+		$this->send_email( 'WC_Email_New_Order', $order_id );
+	}
+
+	/**
+	 * Send the customer "Processing order" email after confirmation.
+	 * WooCommerce sends it only when an order comes from its own statuses, so
+	 * without this a confirmed customer gets no email at all.
+	 *
+	 * @param int $order_id Order id.
+	 * @return void
+	 */
+	public function send_processing_email( $order_id ) {
+		$this->send_email( 'WC_Email_Customer_Processing_Order', $order_id );
+	}
+
+	/**
+	 * Trigger a WooCommerce email. Emails turned off in the WooCommerce
+	 * settings stay off: trigger() checks that itself.
+	 *
+	 * @param string $email_class Email class name.
+	 * @param int    $order_id    Order id.
+	 * @return void
+	 */
+	private function send_email( $email_class, $order_id ) {
 		$emails = WC()->mailer()->get_emails();
-		if ( isset( $emails['WC_Email_New_Order'] ) ) {
-			$emails['WC_Email_New_Order']->trigger( $order_id );
+		if ( isset( $emails[ $email_class ] ) ) {
+			$emails[ $email_class ]->trigger( $order_id );
 		}
 	}
 }

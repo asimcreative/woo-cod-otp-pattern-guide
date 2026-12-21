@@ -18,6 +18,7 @@ sequenceDiagram
     alt Customer replies YES
         A->>W: Click "Confirmed"
         W->>W: status = Processing (stock reduced, packing starts)
+        W-->>C: "Processing order" email
     else Customer says no, or no reply in 24 h
         A->>W: Cancel the order
     else Obviously fake
@@ -33,6 +34,7 @@ sequenceDiagram
 - COD orders that need confirmation get it through the `woocommerce_cod_process_payment_order_status` filter, instead of Processing.
 - WooCommerce reduces stock on Processing / On hold / Completed, so **stock is not reserved** while an order waits. For fast-selling items, confirm quickly or move the order to On hold.
 - WooCommerce does not send the admin "New order" email for custom statuses; the plugin sends it on `pending -> awaiting-confirm`.
+- The customer gets no email while the order waits. When staff confirm it, the plugin sends WooCommerce's "Processing order" email on `awaiting-confirm -> processing`; WooCommerce itself sends that email only for orders that come from Pending payment, On hold, Failed or Cancelled.
 - Customers can still cancel from My Account.
 
 ## WhatsApp click-to-chat, no API needed

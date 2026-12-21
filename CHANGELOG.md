@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - An OTP code typed with Urdu or Arabic-Indic digits (for example on an Urdu phone keyboard) was refused and used up one of the customer's attempts. These digits are now read as 0-9.
 - A number copied from WhatsApp or a contact card and pasted into the blacklist was reported as invalid and removed when the settings were saved, because such numbers carry invisible direction marks. These, non-breaking spaces, long dashes and Urdu or Arabic-Indic digits are now understood wherever a phone number is read.
+- A customer whose order was held for confirmation never got an order email: WooCommerce does not send "Processing order" for orders that come from a custom status. The plugin now sends it when the order moves from Awaiting confirmation to Processing.
 
 ## 1.0.1 - 2026-12-16
 
