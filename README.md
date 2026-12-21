@@ -103,7 +103,7 @@ git clone https://github.com/asimcreative/woo-cod-otp-pattern-guide.git
 
 - Low score: the order goes through as usual.
 - OTP needed: the customer sees "To pay cash on delivery, please verify your mobile number", clicks **Send code**, types the code and places the order again.
-- Confirmation needed: the order is placed in **Awaiting confirmation** (stock is not reduced yet) and the admin "New order" email is sent.
+- Confirmation needed: the order is placed in **Awaiting confirmation** (stock is not reduced yet) and the admin "New order" email is sent. The customer gets the "Processing order" email when staff confirm the order.
 - Blocked: COD is refused with a polite message; other payment methods still work.
 
 **On the order screen**, the **COD check** box shows the score, the decision, the reasons and whether the phone was verified, plus **WhatsApp**, **Call**, **Confirmed** and **Fake order** buttons.
